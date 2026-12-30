@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>push test</title><pre id=o>loading</pre>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+window.OneSignalDeferred=window.OneSignalDeferred||[];
+OneSignalDeferred.push(async function(OneSignal){
+ try{ await OneSignal.init({appId:"9a049d8c-6a4b-471a-b81c-998c52e34d35",serviceWorkerPath:"badr-hunayn/sw.js",serviceWorkerParam:{scope:"/badr-hunayn/"},notifyButton:{enable:false}});
+ document.getElementById('o').textContent='INIT OK permission='+OneSignal.Notifications.permission+' optedIn='+OneSignal.User.PushSubscription.optedIn;
+ }catch(e){document.getElementById('o').textContent='INIT ERROR: '+(e&&e.message||e);}
+});
+setTimeout(()=>{if(document.getElementById('o').textContent==='loading')document.getElementById('o').textContent='TIMEOUT'},15000);
+</script>
