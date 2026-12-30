@@ -3,7 +3,7 @@
 <script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){
- try{ await OneSignal.init({appId:"9a049d8c-6a4b-471a-b81c-998c52e34d35",serviceWorkerPath:"badr-hunayn/sw.js",serviceWorkerParam:{scope:"/badr-hunayn/"},notifyButton:{enable:false}});
+ try{ await OneSignal.init({appId:"9a049d8c-6a4b-471a-b81c-998c52e34d35",serviceWorkerPath:"badr-hunayn/push/onesignal/OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/badr-hunayn/push/onesignal/"},notifyButton:{enable:false}});
  document.getElementById('o').textContent='INIT OK permission='+OneSignal.Notifications.permission+' optedIn='+OneSignal.User.PushSubscription.optedIn;
  }catch(e){document.getElementById('o').textContent='INIT ERROR: '+(e&&e.message||e);}
 });
