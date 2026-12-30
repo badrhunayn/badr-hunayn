@@ -16640,8 +16640,15 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
     ready: false,
     error: false,
     busy: "",
-    notice: ""
+    notice: "",
+    subscriptionId: ""
   };
+  /* يُحسم بعد اكتمال OneSignal.init داخل OneSignalDeferred، فلا تُطبَّق
+     الوسوم قبل وجود مستخدم OneSignal فعليًا. */
+  var sdkReadyResolve = null;
+  var sdkReady = new Promise(function (resolve) {
+    sdkReadyResolve = resolve;
+  });
   var lastLang = "";
   var renderQueued = false;
 
@@ -16950,6 +16957,8 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
           return permission() === "granted" && optedIn();
         }, 6000);
         if (!completed) state.notice = "incomplete";
+        captureSubscriptionId();
+        adminTagged = false;
         syncTags(true);
       } else if (permission() !== "denied") {
         state.notice = "dismissed";
@@ -16977,9 +16986,8 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
     state.busy = "";
     render();
   }
-  /* وسوم OneSignal للإشعارات التلقائية: جهاز المشرف يُوسم role=admin
-     بعد توثيق جلسة المشرف على خادم المزامنة (عند الفتح بجلسة قائمة أو
-     بعد إدخال الرمز)، ويُزال الوسم عند انتهاء الجلسة أو رفضها،
+  /* الإشعارات التلقائية: جهاز المشرف يُسجَّل على خادم المزامنة
+     بمعرّف اشتراكه بعد توثيق جلسته هناك (registerAdminPush)،
      وتفضيلات «إعدادات التنبيهات» تُزامَن كوسوم pref_* عند حفظها وعند
      تفعيل الإشعارات، حتى تُبنى عليها شرائح الإرسال التلقائي. كلها
      محروسة بـ try/catch ولا تعيق دخول المشرف ولا أي عملية أخرى. */
@@ -16997,6 +17005,11 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
   var adminVerifyRetryAt = 0;
   var roleRemovalDone = false;
   var lastPrefsSnapshot = null;
+  var adminPushRegisteredFor = "";
+  var adminPushRegistering = false;
+  var adminPushRetryAt = 0;
+  var adminPushRetryDoneFor = "";
+  var adminPushRetryTimer = null;
 
   function lsGet(key) {
     try {
@@ -17028,32 +17041,119 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
     var saved = lsGet("badr-hunayn-api");
     return saved === "" || saved === fallback ? saved : fallback;
   }
-  function setRoleTag(on) {
+  /* معرّف اشتراك الدفع لهذا الجهاز: يُلتقط بعد التهيئة وعند كل تغيّر
+     في الاشتراك، ويبقى متاحًا للتطبيق. استهداف المشرف يعتمد عليه
+     مباشرة (registerAdminPush) لا على وسوم OneSignal وحدها. */
+  function captureSubscriptionId() {
     try {
-      if (!state.sdk || !state.sdk.User) return;
-      if (on && typeof state.sdk.User.addTag === "function") {
-        adminTagged = true;
-        roleRemovalDone = false;
-        var added = state.sdk.User.addTag("role", "admin");
-        if (added && typeof added.catch === "function") {
-          added.catch(function () {
-            adminTagged = false;
-          });
-        }
-      } else if (!on && typeof state.sdk.User.removeTag === "function") {
-        adminTagged = false;
-        roleRemovalDone = true;
-        var removed = state.sdk.User.removeTag("role");
-        if (removed && typeof removed.catch === "function") {
-          removed.catch(function () {
-            roleRemovalDone = false;
-          });
-        }
+      var id =
+        state.sdk &&
+        state.sdk.User &&
+        state.sdk.User.PushSubscription &&
+        state.sdk.User.PushSubscription.id;
+      if (typeof id === "string" && id) {
+        state.subscriptionId = id;
+        try {
+          window.badrHunaynPushSubscriptionId = id;
+        } catch (e) {}
       }
+    } catch (e) {}
+    return state.subscriptionId;
+  }
+  /* تسجيل جهاز المشرف على خادم المزامنة بمعرّف اشتراكه، حتى يرسل
+     إليه الخادم تنبيهات الطلبات والمناسبات الجديدة مباشرة. يُستدعى
+     عند قيام جلسة مشرف (بعد إدخال الرمز أو عند الفتح بجلسة قائمة)
+     عبر مراقبة syncTags الدورية، مرة واحدة لكل (جلسة + معرّف)،
+     وإطلاقًا دون انتظار: لا يعيق دخول المشرف أبدًا. إن لم يجهز
+     المعرّف بعد أُعيدت المحاولة مرة بعد ثوانٍ، وتواصل المراقبة
+     الدورية الالتقاط متى ظهر. */
+  function registerAdminPush(allowRetry) {
+    try {
+      var cred = adminCredential();
+      if (!cred) return;
+      var id = captureSubscriptionId();
+      if (!id) {
+        var retryKey = cred.kind + ":" + cred.value;
+        if (allowRetry !== false && adminPushRetryDoneFor !== retryKey) {
+          adminPushRetryDoneFor = retryKey;
+          if (adminPushRetryTimer) window.clearTimeout(adminPushRetryTimer);
+          adminPushRetryTimer = window.setTimeout(function () {
+            adminPushRetryTimer = null;
+            registerAdminPush(false);
+          }, 4000);
+        }
+        return;
+      }
+      var key = cred.kind + ":" + cred.value + ":" + id;
+      if (
+        adminPushRegisteredFor === key ||
+        adminPushRegistering ||
+        Date.now() < adminPushRetryAt
+      ) {
+        return;
+      }
+      var endpoint = syncEndpoint();
+      if (!endpoint) return;
+      adminPushRegistering = true;
+      var payload = { action: "registerAdminPush", subscriptionId: id };
+      if (cred.kind === "pin") payload.pin = cred.value;
+      else payload.token = cred.value;
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      })
+        .then(function (res) {
+          return res.text();
+        })
+        .then(function () {
+          adminPushRegistering = false;
+          /* أي رد من الخادم (قبول أو رفض جلسة أو سكربت أقدم لا يعرف
+             الإجراء) يوقف إعادة الإرسال لهذه الجلسة والمعرّف، حتى
+             لا تتكرر الطلبات؛ جلسة أو معرّف جديد يعيد التسجيل. */
+          adminPushRegisteredFor = key;
+        })
+        .catch(function () {
+          adminPushRegistering = false;
+          adminPushRetryAt = Date.now() + 30000;
+        });
     } catch (e) {
-      if (on) adminTagged = false;
-      else roleRemovalDone = false;
+      adminPushRegistering = false;
     }
+  }
+  /* وسم role=admin مسار ثانوي فقط: الاستهداف الأساسي للمشرف بمعرّف
+     الاشتراك المسجّل على الخادم (registerAdminPush)، والوسم لا يُطبَّق
+     إلا بعد اكتمال init داخل OneSignalDeferred (sdkReady) ولجلسة
+     موثّقة على خادم المزامنة، ويُزال عند انتهاء الجلسة أو رفضها. */
+  function setRoleTag(on) {
+    sdkReady.then(function () {
+      try {
+        if (!state.sdk || !state.sdk.User) return;
+        if (on && typeof state.sdk.User.addTag === "function") {
+          adminTagged = true;
+          roleRemovalDone = false;
+          var added = state.sdk.User.addTag("role", "admin");
+          if (added && typeof added.catch === "function") {
+            added.catch(function () {
+              adminTagged = false;
+            });
+          }
+        } else if (!on && typeof state.sdk.User.removeTag === "function") {
+          adminTagged = false;
+          roleRemovalDone = true;
+          var removed = state.sdk.User.removeTag("role");
+          if (removed && typeof removed.catch === "function") {
+            removed.catch(function () {
+              roleRemovalDone = false;
+            });
+          }
+        }
+      } catch (e) {
+        if (on) adminTagged = false;
+        else roleRemovalDone = false;
+      }
+    });
   }
   /* لا يُوسم الجهاز مشرفًا بمجرد وجود قيمة محلية: تُوثَّق الجلسة على
      خادم المزامنة أولًا (verifyPin للرمز، وvisitStats للتوكن وهي قراءة
@@ -17066,7 +17166,11 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
       if (!roleRemovalDone) setRoleTag(false);
       return;
     }
-    if (adminTagged && adminVerifiedFor === cred.value) return;
+    if (adminVerifiedFor === cred.value) {
+      /* جلسة موثّقة سابقًا: إعادة الوسم فقط دون توثيق جديد. */
+      if (!adminTagged) setRoleTag(true);
+      return;
+    }
     if (adminVerifying || Date.now() < adminVerifyRetryAt) return;
     var endpoint = syncEndpoint();
     if (!endpoint) return;
@@ -17136,6 +17240,9 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
   function syncTags(forcePrefs) {
     if (!state.sdk || !state.sdk.User) return;
     try {
+      registerAdminPush();
+    } catch (e) {}
+    try {
       syncAdminTag();
     } catch (e) {}
     try {
@@ -17146,12 +17253,19 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
         typeof state.sdk.User.addTags === "function"
       ) {
         lastPrefsSnapshot = snapshot;
-        var prefsResult = state.sdk.User.addTags(prefs);
-        if (prefsResult && typeof prefsResult.catch === "function") {
-          prefsResult.catch(function () {
+        /* بعد اكتمال init داخل OneSignalDeferred فقط. */
+        sdkReady.then(function () {
+          try {
+            var prefsResult = state.sdk.User.addTags(prefs);
+            if (prefsResult && typeof prefsResult.catch === "function") {
+              prefsResult.catch(function () {
+                if (lastPrefsSnapshot === snapshot) lastPrefsSnapshot = null;
+              });
+            }
+          } catch (e) {
             if (lastPrefsSnapshot === snapshot) lastPrefsSnapshot = null;
-          });
-        }
+          }
+        });
       }
     } catch (e) {
       lastPrefsSnapshot = null;
@@ -17178,10 +17292,19 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
         state.sdk = OneSignal;
         state.ready = true;
         state.error = false;
+        if (sdkReadyResolve) sdkReadyResolve(OneSignal);
+        captureSubscriptionId();
         try {
           OneSignal.User.PushSubscription.addEventListener(
             "change",
             function () {
+              var before = state.subscriptionId;
+              captureSubscriptionId();
+              if (state.subscriptionId && state.subscriptionId !== before) {
+                /* اشتراك جديد: أعد الوسوم وسجّل المعرّف الجديد. */
+                lastPrefsSnapshot = null;
+                adminTagged = false;
+              }
               queueRender();
               window.setTimeout(queueRender, 350);
               syncTags();
@@ -17201,6 +17324,16 @@ textarea.kt-in{min-height:74px;resize:vertical;line-height:1.8}
         syncTags();
         [500, 1500, 3000].forEach(function (ms) {
           window.setTimeout(queueRender, ms);
+        });
+        /* إعادة تطبيق الوسوم والتسجيل بعد استقرار مستخدم OneSignal
+           واشتراكه، تحسبًا لوسم مبكر لم يُحفظ. */
+        [3000, 8000].forEach(function (ms) {
+          window.setTimeout(function () {
+            captureSubscriptionId();
+            lastPrefsSnapshot = null;
+            if (adminVerifiedFor) adminTagged = false;
+            syncTags(true);
+          }, ms);
         });
       } catch (e) {
         state.error = true;
