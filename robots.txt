@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://badrhunayn.github.io/badr-hunayn/sitemap.xml
