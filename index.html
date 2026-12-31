@@ -449,12 +449,17 @@ html.bh-ios-frame{--bh-browser-bar:54px}
 <meta property="og:title" content="بدر حنين — دليل بدر ومناسباتها" />
 <meta property="og:description" content="مواقيت الصلاة والطقس والأخبار والمناسبات ودليل بدر والكشتات وبطاقات التهنئة وإعلانات أهل بدر ووظائفها الشاغرة، في مكان واحد." />
 <meta property="og:type" content="website" />
+<meta property="og:locale" content="ar_SA" />
+<meta property="og:title" content="بدر حنين — دليل بدر ومناسباتها" />
+<meta property="og:description" content="مواقيت الصلاة والطقس والأخبار والمناسبات ودليل بدر والكشتات وبطاقات التهنئة وإعلانات أهل بدر ووظائفها الشاغرة، في مكان واحد." />
+<meta property="og:type" content="website" />
 <meta property="og:image" content="https://badrhunayn.github.io/badr-hunayn/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="ar_SA" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://badrhunayn.github.io/badr-hunayn/" />
+<meta name="description" content="بدر حنين — دليل مدينة بدر ومناسباتها: مواقيت الصلاة بطريقة أم القرى، طقس بدر، أخبار بدر والمدينة، دليل المحلات والمطاعم، الكشتات والبرية، بطاقات التهنئة وإعلانات أهل بدر ووظائفها الشاغرة." />
 <meta name="description" content="بدر حنين — دليل مدينة بدر ومناسباتها: مواقيت الصلاة بطريقة أم القرى، طقس بدر، أخبار بدر والمدينة، دليل المحلات والمطاعم، الكشتات والبرية، بطاقات التهنئة وإعلانات أهل بدر ووظائفها الشاغرة." />
 <meta name="description" content="بدر حنين — دليل مدينة بدر ومناسباتها: مواقيت الصلاة بطريقة أم القرى، طقس بدر، أخبار بدر والمدينة، دليل المحلات والمطاعم، الكشتات والبرية، بطاقات التهنئة وإعلانات أهل بدر ووظائفها الشاغرة." />
 <meta name="description" content="بدر حنين — دليل مدينة بدر ومناسباتها: مواقيت الصلاة بطريقة أم القرى، طقس بدر، أخبار بدر والمدينة، دليل المحلات والمطاعم، الكشتات والبرية، بطاقات التهنئة وإعلانات أهل بدر ووظائفها الشاغرة." />
@@ -14062,6 +14067,12 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
     var section=document.querySelector("[data-ba-section]");
     if(!section)return;
     section.innerHTML=sectionHTML();
+    var search=section.querySelector("[data-bc-search]");
+    if(search)search.addEventListener("input",function(){
+      var kind=search.getAttribute("data-bc-search");
+      SEL_STATE[kind].q=search.value;
+      refreshSel(kind);
+    });
     if(scroll&&section.scrollIntoView)section.scrollIntoView({block:"start",behavior:"smooth"});
   }
   function onClick(e){
@@ -14186,7 +14197,7 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
   else init();
 })();
 </script>
-<!-- تراث بدر داخل «المكتبة» في الفعاليات، وأشعار وكسرات أهل بدر وأشعار المملكة في «وناسة» -->
+<!-- تراث بدر داخل «المكتبة» في الفعاليات، وأشعار وكسرات أهل بدر ومنوعات الشعر في «وناسة» -->
 <style>
 .bc-section{margin:22px 0 6px;scroll-margin-top:14px}
 .bc-head{margin:0 2px 4px}
@@ -14243,7 +14254,28 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
 .bc-video span.bc-video-s{display:block;font-size:13px;font-weight:700;color:var(--dim);line-height:1.75}
 .bc-video-go{flex:none;margin-inline-start:auto;font-size:20px;font-weight:900;color:var(--accent)}
 .bc-source a{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:900;min-height:44px}
-@media(prefers-reduced-motion:reduce){.bc-entry:active,.bc-poets:active{transform:none}}
+.bc-classic{background:var(--surface-alt);border:1.5px dashed var(--gold);border-radius:18px;padding:16px 17px;margin-top:12px;text-align:center}
+.bc-classic h4{margin:0;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:22px;font-weight:700;line-height:1.5;color:var(--text)}
+.bc-classic .bc-topic{margin:2px 0 0;font-size:13.5px;font-weight:900;color:var(--accent);line-height:1.7}
+.bc-classic blockquote{margin:10px 0 0;font-family:"Amiri","IBM Plex Sans Arabic",serif;font-size:19.5px;font-weight:700;line-height:2;color:var(--text)}
+.bc-classic blockquote .bc-bayt{display:block}
+.bc-classic blockquote .bc-bayt+.bc-bayt{margin-top:8px;padding-top:8px;border-top:1px dotted var(--border)}
+.bc-classic blockquote span{display:block}
+.bc-classic .bc-meaning{margin:12px 0 0;font-size:14px;font-weight:600;color:var(--dim);line-height:1.9;text-align:start}
+.bc-classic .bc-meaning small{font-weight:900;color:var(--accent);font-size:13px}
+.bc-sel-tools{margin-top:12px}
+.bc-search{width:100%;box-sizing:border-box;background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:11px 18px;font:inherit;font-size:15px;font-weight:700;color:var(--text);min-height:48px}
+.bc-search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.bc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bc-chip{background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:900;color:var(--text);cursor:pointer;min-height:42px}
+.bc-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bc-chip:active{transform:scale(.98)}
+.bc-sel-empty{margin:18px 2px 0;font-size:14.5px;font-weight:700;color:var(--dim);line-height:1.9;text-align:center}
+.bc-share{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:9px 20px;font:inherit;font-size:14.5px;font-weight:900;cursor:pointer;min-height:44px}
+.bc-share:active{transform:scale(.98)}
+.bc-share-toast{margin:8px 0 0;font-size:13px;font-weight:800;color:var(--accent);line-height:1.7;min-height:0}
+.bc-share-toast:empty{display:none}
+@media(prefers-reduced-motion:reduce){.bc-entry:active,.bc-poets:active,.bc-share:active{transform:none}}
 </style>
 <script>
 (function(){
@@ -14255,8 +14287,8 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
 
   /* ===== الأشعار والكسرات: صفحة أهل بدر فقط =====
      POETRY_CATS كسرات وأشعار أهل بدر تحديدًا بأسماء شعرائهم، منقولة من
-     مدونة مفرج فراج السيد «شاعر الريف السعودي». وKINGDOM_CATS قسم مستقل
-     «أشعار جميلة من المملكة» لغير أهل بدر.
+     مدونة مفرج فراج السيد «شاعر الريف السعودي». وKINGDOM_CATS قسم «منوعات» المستقل عن أهل بدر: أشعار المملكة
+     والشعراء الأولون بمختارات متصلة الأبيات.
      [الشطر الأول، الشطر الثاني، القائل، القائل بالإنجليزية، المعنى بالإنجليزية] */
   var POETRY_CATS=[
     {
@@ -14745,12 +14777,40 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
 ];
   var KINGDOM_CATS=[
     {
+        "key": "classics",
+        "scope": "kingdom",
+        "icon": "📜",
+        "name": [
+            "الشعراء الأولون",
+            "The early poets"
+        ],
+        "desc": [
+            "مختارات موثقة من دواوين الشافعي وجرير والفرزدق والمتنبي وغيرهم، أبيات متصلة تكتمل بها المعاني، مع شرح موجز.",
+            "Documented selections from the diwans of Al-Shafi'i, Jarir, Al-Farazdaq, Al-Mutanabbi and others — connected verses where the meaning completes, with a brief explanation."
+        ],
+        "verses": []
+    },
+    {
+        "key": "best",
+        "scope": "kingdom",
+        "icon": "⭐",
+        "name": [
+            "أفضل ما قيل في…",
+            "The finest said in…"
+        ],
+        "desc": [
+            "ملف مصنف بالأغراض: المدح والغزل والفخر والحكمة والزهد والرثاء والهجاء والوصف والشجاعة والكرم والصبر والأم والوالدين، مختارات موثقة مكتملة المعنى.",
+            "A file classified by theme: praise, love, pride, wisdom, asceticism, elegy, satire, description, courage, generosity, patience, and mother & parents — documented selections with complete meaning."
+        ],
+        "verses": []
+    },
+    {
         "key": "kwisdom",
         "scope": "kingdom",
         "icon": "🪶",
         "name": [
-            "حكمة من المملكة",
-            "Wisdom from the Kingdom"
+            "حكمة",
+            "Wisdom"
         ],
         "desc": [
             "أبيات حكمة مشهورة لشعراء المملكة، في مقدمتهم خالد الفيصل.",
@@ -14863,8 +14923,8 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
         "scope": "kingdom",
         "icon": "🏜️",
         "name": [
-            "بر وكشتات من المملكة",
-            "Desert & trips from the Kingdom"
+            "بر وكشتات",
+            "Desert & trips"
         ],
         "desc": [
             "رأس مرجوم، وليل مقمر على شط البحر، وطول سفر وشوق.",
@@ -14913,8 +14973,8 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
         "scope": "kingdom",
         "icon": "🌙",
         "name": [
-            "غزل جميل من المملكة",
-            "Beautiful love poetry from the Kingdom"
+            "غزل جميل",
+            "Beautiful love poetry"
         ],
         "desc": [
             "مختارات غزلية مشهورة لخالد الفيصل وبدر بن عبدالمحسن وعبدالله الفيصل ومنصور الشادي.",
@@ -14980,6 +15040,1145 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
         ]
     }
 ];
+
+
+  /* ===== مختارات الشعراء الأولين وملف «أفضل ما قيل في…» =====
+     مختارات مشهورة موثقة من الدواوين المعروفة، أبيات متصلة تكتمل بها
+     المعاني لا بيت واحد. [الشاعر، الشاعر بالإنجليزية، الغرض، عنوان
+     المختارة، [[الصدر، العجز]...]، المعنى، المعنى بالإنجليزية، حديث؟] */
+  var SEL_TOPICS=["المدح","الغزل","الفخر","الحكمة","الزهد","الرثاء","الهجاء","الوصف","الشجاعة","الكرم","الصبر","الأم والوالدين"];
+  var SELECTIONS=[
+  [
+    "الفرزدق",
+    "Al-Farazdaq",
+    "المدح",
+    "في مدح زين العابدين علي بن الحسين",
+    [
+      [
+        "هذا الذي تعرف البطحاء وطأته",
+        "والبيت يعرفه والحل والحرم"
+      ],
+      [
+        "هذا ابن خير عباد الله كلهم",
+        "هذا التقي النقي الطاهر العلم"
+      ],
+      [
+        "إذا رأته قريش قال قائلها",
+        "إلى مكارم هذا ينتهي الكرم"
+      ],
+      [
+        "يغضي حياء ويغضى من مهابته",
+        "فلا يكلم إلا حين يبتسم"
+      ]
+    ],
+    "يمدح الفرزدق زين العابدين: تعرفه بطحاء مكة والبيت الحرام، وهو ابن خير عباد الله، تنتهي إليه المكارم، يغض بصره حياء ويهابه الناس فلا يُكلَّم إلا حين يبتسم.",
+    "Al-Farazdaq praises Zayn al-Abidin: Makkah and the Kaaba know him, nobility ends at him, and people address him only when he smiles."
+  ],
+  [
+    "جرير",
+    "Jarir",
+    "المدح",
+    "في مدح عبد الملك بن مروان",
+    [
+      [
+        "أغثني يا فداك أبي وأمي",
+        "بسيب منك إنك ذو ارتياح"
+      ],
+      [
+        "فإني قد رأيت علي حقًا",
+        "زيارتي الخليفة وامتداحي"
+      ],
+      [
+        "سأشكر إن رددت علي ريشي",
+        "وأنبت القوادم في جناحي"
+      ],
+      [
+        "ألستم خير من ركب المطايا",
+        "وأندى العالمين بطون راح"
+      ]
+    ],
+    "يستغيث جرير بالخليفة طالبًا عطاءه، ويرى زيارته ومدحه حقًا عليه، ويعده بالشكر إن أعاد إليه قوته، فبنو أمية خير من ركب الإبل وأكرم الناس أيديًا.",
+    "Jarir seeks the caliph's bounty, pledging gratitude if his strength is restored, for the Umayyads are the finest riders and most generous of hands."
+  ],
+  [
+    "حسان بن ثابت",
+    "Hassan ibn Thabit",
+    "المدح",
+    "في مدح النبي ﷺ",
+    [
+      [
+        "وأحسن منك لم تر قط عيني",
+        "وأجمل منك لم تلد النساء"
+      ],
+      [
+        "خلقت مبرأ من كل عيب",
+        "كأنك قد خلقت كما تشاء"
+      ]
+    ],
+    "يقول حسان رضي الله عنه: لم تر عيني أحسن منك يا رسول الله، ولم تلد النساء أجمل منك، خُلقت سالمًا من كل عيب كأنك خُلقت كما تشاء.",
+    "Hassan says his eye never saw fairer than the Prophet ﷺ, created free of every fault as if made exactly as he wished."
+  ],
+  [
+    "كعب بن زهير",
+    "Ka'b ibn Zuhayr",
+    "المدح",
+    "من «بانت سعاد» في مدح النبي ﷺ",
+    [
+      [
+        "إن الرسول لنور يستضاء به",
+        "مهند من سيوف الله مسلول"
+      ],
+      [
+        "في عصبة من قريش قال قائلهم",
+        "ببطن مكة لما أسلموا زولوا"
+      ],
+      [
+        "زالوا فما زال أنكاس ولا كشف",
+        "عند اللقاء ولا ميل معازيل"
+      ]
+    ],
+    "يصف كعب النبي ﷺ بأنه نور يُهتدى به وسيف من سيوف الله مسلول، في جماعة من قريش هاجروا فما كان فيهم ضعيف ولا جبان عند اللقاء.",
+    "Ka'b calls the Prophet ﷺ a light to be guided by and a drawn sword of Allah, among Quraysh emigrants none of whom was weak or cowardly in battle."
+  ],
+  [
+    "المتنبي",
+    "Al-Mutanabbi",
+    "المدح",
+    "في مدح سيف الدولة وفتح الحدث",
+    [
+      [
+        "على قدر أهل العزم تأتي العزائم",
+        "وتأتي على قدر الكرام المكارم"
+      ],
+      [
+        "وتعظم في عين الصغير صغارها",
+        "وتصغر في عين العظيم العظائم"
+      ],
+      [
+        "يكلف سيف الدولة الجيش همه",
+        "وقد عجزت عنه الجيوش الخضارم"
+      ]
+    ],
+    "العزائم على قدر أصحابها، والمكارم على قدر الكرام؛ صغار الأمور تعظم في عين الصغير، والعظائم تصغر في عين العظيم، وسيف الدولة يحمّل جيشه همة عجزت عنها الجيوش العظيمة.",
+    "Resolve matches its owners and noble deeds match the noble; great things look small to the great, as Sayf al-Dawla tasks his army beyond mighty hosts."
+  ],
+  [
+    "البوصيري",
+    "Al-Busiri",
+    "المدح",
+    "من البردة في مدح النبي ﷺ",
+    [
+      [
+        "محمد سيد الكونين والثقلين",
+        "والفريقين من عرب ومن عجم"
+      ],
+      [
+        "نبينا الآمر الناهي فلا أحد",
+        "أبر في قول لا منه ولا نعم"
+      ],
+      [
+        "هو الحبيب الذي ترجى شفاعته",
+        "لكل هول من الأهوال مقتحم"
+      ],
+      [
+        "دعا إلى الله فالمستمسكون به",
+        "مستمسكون بحبل غير منفصم"
+      ]
+    ],
+    "محمد ﷺ سيد الدنيا والآخرة والإنس والجن والعرب والعجم، الآمر بالخير الناهي عن الشر، الحبيب الذي تُرجى شفاعته في كل هول، ومن تمسك به تمسك بحبل لا ينقطع.",
+    "Muhammad ﷺ is master of both worlds, jinn and mankind, Arab and non-Arab; his intercession is hoped for in every terror, and holding to him is holding an unbroken rope."
+  ],
+  [
+    "أبو تمام",
+    "Abu Tammam",
+    "المدح",
+    "من قصيدة فتح عمورية في مدح المعتصم",
+    [
+      [
+        "السيف أصدق أنباء من الكتب",
+        "في حده الحد بين الجد واللعب"
+      ],
+      [
+        "بيض الصفائح لا سود الصحائف في",
+        "متونهن جلاء الشك والريب"
+      ],
+      [
+        "والعلم في شهب الأرماح لامعة",
+        "بين الخميسين لا في السبعة الشهب"
+      ]
+    ],
+    "يقول أبو تمام: السيف أصدق خبرًا من كتب المنجمين، ففي حده الفصل بين الجد واللعب، واليقين في لمعان الرماح بين الجيشين لا في النجوم.",
+    "Abu Tammam: the sword is truer than astrologers' books; certainty shines in spearheads between the armies, not in the stars."
+  ],
+  [
+    "جرير",
+    "Jarir",
+    "الغزل",
+    "من قصيدة «بان الخليط»",
+    [
+      [
+        "إن العيون التي في طرفها حور",
+        "قتلننا ثم لم يحيين قتلانا"
+      ],
+      [
+        "يصرعن ذا اللب حتى لا حراك به",
+        "وهن أضعف خلق الله أركانا"
+      ],
+      [
+        "يا حبذا جبل الريان من جبل",
+        "وحبذا ساكن الريان من كانا"
+      ],
+      [
+        "وحبذا نفحات من يمانية",
+        "تأتيك من قبل الريان أحيانا"
+      ]
+    ],
+    "العيون الحور قتلت العشاق ولم تحيهم، تصرع العاقل حتى لا يتحرك وهي أضعف الخلق، ثم يتحسر الشاعر على جبل الريان وساكنيه ونفحاته اليمانية.",
+    "Wide dark eyes slew the lovers and did not revive them, felling the wise though weakest of creatures; then he yearns for Mount al-Rayyan and its dwellers."
+  ],
+  [
+    "عنترة بن شداد",
+    "Antara ibn Shaddad",
+    "الغزل",
+    "في ذكر عبلة وسط المعركة",
+    [
+      [
+        "ولقد ذكرتك والرماح نواهل",
+        "مني وبيض الهند تقطر من دمي"
+      ],
+      [
+        "فوددت تقبيل السيوف لأنها",
+        "لمعت كبارق ثغرك المتبسم"
+      ]
+    ],
+    "يذكر عنترة عبلة والرماح تنهل من دمه وسيوف الهند تقطر منه، فيتمنى تقبيل السيوف لأن لمعانها يشبه بريق أسنانها حين تبتسم.",
+    "Antara remembers Abla while spears drink his blood, wishing to kiss the swords whose gleam resembles her smiling teeth."
+  ],
+  [
+    "جميل بثينة",
+    "Jamil Buthayna",
+    "الغزل",
+    "حنين إلى وادي القرى",
+    [
+      [
+        "ألا ليت شعري هل أبيتن ليلة",
+        "بوادي القرى إني إذن لسعيد"
+      ],
+      [
+        "وهل ألقين سعدى من الدهر مرة",
+        "وما رث من حبل الصفاء جديد"
+      ],
+      [
+        "وقد تلتقي الأشتات بعد تفرق",
+        "وقد تدرك الحاجات وهي بعيد"
+      ]
+    ],
+    "يتمنى جميل أن يبيت ليلة بوادي القرى فيسعد، وأن يلقى محبوبته مرة وحبل الصفاء لم يبلَ، فالمتفرقون قد يجتمعون والحاجات البعيدة قد تُدرك.",
+    "Jamil wishes for a night in Wadi al-Qura and one meeting with his beloved, for the scattered may reunite and distant needs be attained."
+  ],
+  [
+    "ابن زيدون",
+    "Ibn Zaydun",
+    "الغزل",
+    "من النونية في ولادة",
+    [
+      [
+        "أضحى التنائي بديلًا من تدانينا",
+        "وناب عن طيب لقيانا تجافينا"
+      ],
+      [
+        "ألا وقد حان صبح البين صبحنا",
+        "حين فقام بنا للحين ناعينا"
+      ],
+      [
+        "من مبلغ الملبسينا بانتزاحهم",
+        "حزنًا مع الدهر لا يبلى ويبلينا"
+      ]
+    ],
+    "صار البعد بديلًا عن القرب، والجفاء نائبًا عن طيب اللقاء، وحان صباح الفراق فأصابنا الهلاك، فمن يبلغ الراحلين أن بعدهم ألبسنا حزنًا لا يبلى بل يبلينا.",
+    "Distance replaced closeness and coldness replaced sweet meeting; who will tell the departed their absence clothed us in grief that wears us out, not itself."
+  ],
+  [
+    "أبو تمام",
+    "Abu Tammam",
+    "الغزل",
+    "الحب للحبيب الأول",
+    [
+      [
+        "نقل فؤادك حيث شئت من الهوى",
+        "ما الحب إلا للحبيب الأول"
+      ],
+      [
+        "كم منزل في الأرض يألفه الفتى",
+        "وحنينه أبدًا لأول منزل"
+      ]
+    ],
+    "انقل قلبك حيث شئت من الحب، فالحب الحقيقي للحبيب الأول، كما يألف الإنسان منازل كثيرة ويبقى حنينه أبدًا لأول منزل.",
+    "Move your heart where you wish; true love belongs to the first beloved, as a man may love many homes yet yearn forever for the first."
+  ],
+  [
+    "المتنبي",
+    "Al-Mutanabbi",
+    "الفخر",
+    "من قصيدة عتاب سيف الدولة",
+    [
+      [
+        "إذا رأيت نيوب الليث بارزة",
+        "فلا تظنن أن الليث يبتسم"
+      ],
+      [
+        "فالخيل والليل والبيداء تعرفني",
+        "والسيف والرمح والقرطاس والقلم"
+      ],
+      [
+        "صحبت في الفلوات الوحش منفردًا",
+        "حتى تعجب مني القور والأكم"
+      ]
+    ],
+    "إذا رأيت أنياب الأسد بارزة فلا تظن أنه يبتسم، فالخيل والليل والصحراء والسيف والرمح والورق والقلم كلها تعرف المتنبي، صاحب الوحوش منفردًا حتى تعجبت منه الجبال والتلال.",
+    "If you see a lion's fangs, do not think it smiles; horse, night, desert, sword, spear, paper and pen all know Al-Mutanabbi."
+  ],
+  [
+    "الفرزدق",
+    "Al-Farazdaq",
+    "الفخر",
+    "فخر ببيت مجاشع",
+    [
+      [
+        "إن الذي سمك السماء بنى لنا",
+        "بيتًا دعائمه أعز وأطول"
+      ],
+      [
+        "بيتًا بناه لنا المليك وما بنى",
+        "حكم السماء فإنه لا ينقل"
+      ],
+      [
+        "بيتًا زرارة محتب بفنائه",
+        "ومجاشع وأبو الفوارس نهشل"
+      ]
+    ],
+    "يفخر الفرزدق بأن الله الذي رفع السماء بنى لقومه بيت مجد دعائمه أعز وأطول، بيت لا يزول، يجلس بفنائه سادات تميم: زرارة ومجاشع ونهشل.",
+    "Al-Farazdaq boasts that He who raised the sky built his people a house of glory with the mightiest pillars, where Tamim's chiefs sit."
+  ],
+  [
+    "عمرو بن كلثوم",
+    "Amr ibn Kulthum",
+    "الفخر",
+    "من المعلقة في الفخر بتغلب",
+    [
+      [
+        "ألا لا يجهلن أحد علينا",
+        "فنجهل فوق جهل الجاهلينا"
+      ],
+      [
+        "بأي مشيئة عمرو بن هند",
+        "نكون لقيلكم فيها قطينا"
+      ],
+      [
+        "تهددنا وأوعدنا رويدًا",
+        "متى كنا لأمك مقتوينا"
+      ]
+    ],
+    "يحذر عمرو بن كلثوم من الاعتداء على قومه فيردوا بأشد منه، ويخاطب الملك عمرو بن هند: بأي حق نكون خدمًا لملككم؟ تهددنا وتوعدنا، فمتى كنا خدمًا لأمك؟",
+    "Amr ibn Kulthum warns against wronging his tribe, asking King Amr ibn Hind by what right they should be servants."
+  ],
+  [
+    "حسان بن ثابت",
+    "Hassan ibn Thabit",
+    "الفخر",
+    "فخر بالأنصار",
+    [
+      [
+        "لنا الجفنات الغر يلمعن بالضحى",
+        "وأسيافنا يقطرن من نجدة دما"
+      ],
+      [
+        "ولدنا بني العنقاء وابني محرق",
+        "فأكرم بنا خالًا وأكرم بنا ابنا"
+      ]
+    ],
+    "يفخر حسان بقومه الأنصار: قصاعهم البيض تلمع في الضحى من كثرة ما يُطعمون، وسيوفهم تقطر دمًا في نجدة المستغيث، وهم أخوال ملوك غسان وأبناؤهم فأكرم بهم خالًا وابنًا.",
+    "Hassan boasts of the Ansar: their bright bowls gleam at forenoon from feeding guests, their swords drip blood aiding the distressed."
+  ],
+  [
+    "سحيم بن وثيل الرياحي",
+    "Suhaym ibn Wathil",
+    "الفخر",
+    "أنا ابن جلا",
+    [
+      [
+        "أنا ابن جلا وطلاع الثنايا",
+        "متى أضع العمامة تعرفوني"
+      ],
+      [
+        "وماذا يبتغي الشعراء مني",
+        "وقد جاوزت حد الأربعين"
+      ],
+      [
+        "أخو خمسين مجتمع أشدّي",
+        "ونجّذني مداورة الشؤون"
+      ]
+    ],
+    "يفخر سحيم بأنه ابن جلا، الرجل الواضح الأمر الذي يطلع الثنايا الصعبة، متى وضع عمامته عرفه الناس، وقد جاوز الأربعين وبلغ الخمسين مجتمع القوة حنكته مداورة الأمور.",
+    "Suhaym boasts he is Ibn Jala, climber of hard passes, known when he removes his turban, past forty and seasoned by life's affairs."
+  ],
+  [
+    "زهير بن أبي سلمى",
+    "Zuhayr ibn Abi Sulma",
+    "الحكمة",
+    "من المعلقة في حكمة الحياة",
+    [
+      [
+        "ومن يجعل المعروف في غير أهله",
+        "يكن حمده ذمًا عليه ويندم"
+      ],
+      [
+        "ومن لم يذد عن حوضه بسلاحه",
+        "يهدم ومن لا يظلم الناس يظلم"
+      ],
+      [
+        "ومن يغترب يحسب عدوًا صديقه",
+        "ومن لا يكرم نفسه لا يكرم"
+      ],
+      [
+        "ومهما تكن عند امرئ من خليقة",
+        "وإن خالها تخفى على الناس تعلم"
+      ]
+    ],
+    "من وضع المعروف في غير أهله عاد حمده ذمًا وندم، ومن لم يحم حوضه هُدم، والغريب يحسب العدو صديقًا، ومن لا يكرم نفسه لا يكرمه الناس، ومهما أخفى الإنسان خلقه عُرف.",
+    "Kindness misplaced returns as blame; who does not defend his basin loses it; the stranger mistakes foe for friend; hidden character will be known."
+  ],
+  [
+    "زهير بن أبي سلمى",
+    "Zuhayr ibn Abi Sulma",
+    "الحكمة",
+    "سئمت تكاليف الحياة",
+    [
+      [
+        "سئمت تكاليف الحياة ومن يعش",
+        "ثمانين حولًا لا أبا لك يسأم"
+      ],
+      [
+        "وأعلم ما في اليوم والأمس قبله",
+        "ولكنني عن علم ما في غد عم"
+      ],
+      [
+        "رأيت المنايا خبط عشواء من تصب",
+        "تمته ومن تخطئ يعمر فيهرم"
+      ]
+    ],
+    "يقول زهير بعد ثمانين سنة: سئمت مشاق الحياة، أعلم ما في اليوم والأمس وأجهل ما في غد، ورأيت الموت كالناقة العشواء تخبط فتصيب من تصيب فيموت وتخطئ من تخطئ فيعمر حتى يهرم.",
+    "After eighty years Zuhayr is weary of life's burdens, knowing today and yesterday but blind to tomorrow; death strikes blindly like a she-camel."
+  ],
+  [
+    "المتنبي",
+    "Al-Mutanabbi",
+    "الحكمة",
+    "من قصيدة «وا حر قلباه»",
+    [
+      [
+        "ذو العقل يشقى في النعيم بعقله",
+        "وأخو الجهالة في الشقاوة ينعم"
+      ],
+      [
+        "لا يخدعنك من عدو دمعه",
+        "وارحم شبابك من عدو ترحم"
+      ],
+      [
+        "لا يسلم الشرف الرفيع من الأذى",
+        "حتى يراق على جوانبه الدم"
+      ]
+    ],
+    "العاقل يشقى بعقله ولو في النعيم، والجاهل ينعم ولو في الشقاوة، فلا يخدعنك دمع العدو، والشرف الرفيع لا يسلم من الأذى حتى يُراق الدم دفاعًا عنه.",
+    "The wise suffer by their mind amid bliss while the ignorant enjoy misery; do not be fooled by an enemy's tears; high honour is kept only by blood."
+  ],
+  [
+    "الشافعي",
+    "Al-Shafi'i",
+    "الحكمة",
+    "في فضل العلم",
+    [
+      [
+        "تعلم فليس المرء يولد عالمًا",
+        "وليس أخو علم كمن هو جاهل"
+      ],
+      [
+        "وإن كبير القوم لا علم عنده",
+        "صغير إذا التفت عليه الجحافل"
+      ],
+      [
+        "وإن صغير القوم إن كان عالمًا",
+        "كبير إذا ردت إليه المحافل"
+      ]
+    ],
+    "يقول الشافعي: تعلم، فالإنسان لا يولد عالمًا، وكبير القوم بلا علم صغير إذا اجتمعت حوله الجيوش، وصغير القوم إذا كان عالمًا كبير إذا رُدت إليه المجالس والمشورة.",
+    "Al-Shafi'i: learn, for none is born learned; an ignorant chief is small among armies, a learned youth great when councils turn to him."
+  ],
+  [
+    "طرفة بن العبد",
+    "Tarafa ibn al-Abd",
+    "الحكمة",
+    "من المعلقة في الموت والمال",
+    [
+      [
+        "أرى قبر نحام بخيل بماله",
+        "كقبر غوي في البطالة مفسد"
+      ],
+      [
+        "ترى جثوتين من تراب عليهما",
+        "صفائح صم من صفيح منضد"
+      ],
+      [
+        "أرى الموت يعتام الكرام ويصطفي",
+        "عقيلة مال الفاحش المتشدد"
+      ]
+    ],
+    "يرى طرفة قبر البخيل بماله كقبر المفسد المبذر، كومتين من تراب عليهما حجارة، فالموت يختار الكرام ويأخذ أنفس مال البخيل المتشدد، فلا فرق بعد الموت.",
+    "Tarafa sees the miser's grave like the wastrel's — two mounds of earth; death chooses the noble and takes the miser's dearest wealth alike."
+  ],
+  [
+    "الشافعي",
+    "Al-Shafi'i",
+    "الزهد",
+    "في التوكل على الله في الرزق",
+    [
+      [
+        "توكلت في رزقي على الله خالقي",
+        "وأيقنت أن الله لا شك رازقي"
+      ],
+      [
+        "وما يك من رزقي فليس يفوتني",
+        "ولو كان في قاع البحار العوامق"
+      ],
+      [
+        "سيأتي به الله العظيم بفضله",
+        "ولو لم يكن مني اللسان بناطق"
+      ],
+      [
+        "ففي أي شيء تذهب النفس حسرة",
+        "وقد قسم الرحمن رزق الخلائق"
+      ]
+    ],
+    "توكل الشافعي على الله في رزقه وأيقن أنه رازقه، فما كُتب له لن يفوته ولو في قاع البحار، سيأتيه الله بفضله، فلماذا تتحسر النفس وقد قسم الرحمن أرزاق الخلائق؟",
+    "Al-Shafi'i trusts Allah for his provision: what is written will reach him even from the sea's depths, for the Most Merciful apportioned all livelihoods."
+  ],
+  [
+    "أبو العتاهية",
+    "Abu al-Atahiya",
+    "الزهد",
+    "في الموت والخراب",
+    [
+      [
+        "لدوا للموت وابنوا للخراب",
+        "فكلكم يصير إلى تباب"
+      ],
+      [
+        "لمن نبني ونحن إلى تراب",
+        "نصير كما خلقنا من تراب"
+      ]
+    ],
+    "يقول أبو العتاهية: تلدون للموت وتبنون للخراب، فكلكم صائر إلى الهلاك، فلمن نبني ونحن عائدون إلى التراب كما خُلقنا منه؟",
+    "Abu al-Atahiya: you bear children for death and build for ruin; for whom do we build when we return to dust as we were created from it?"
+  ],
+  [
+    "أبو نواس",
+    "Abu Nuwas",
+    "الزهد",
+    "في الرجاء وعفو الله",
+    [
+      [
+        "يا رب إن عظمت ذنوبي كثرة",
+        "فلقد علمت بأن عفوك أعظم"
+      ],
+      [
+        "إن كان لا يرجوك إلا محسن",
+        "فبمن يلوذ ويستجير المجرم"
+      ],
+      [
+        "أدعوك رب كما أمرت تضرعًا",
+        "فإذا رددت يدي فمن ذا يرحم"
+      ],
+      [
+        "ما لي إليك وسيلة إلا الرجا",
+        "وجميل عفوك ثم أني مسلم"
+      ]
+    ],
+    "يناجي أبو نواس ربه: إن عظمت ذنوبي فعفوك أعظم، وإن كان لا يرجوك إلا المحسن فبمن يستجير المذنب؟ أدعوك متضرعًا كما أمرت، وليس لي وسيلة إلا الرجاء وجميل عفوك وأني مسلم.",
+    "Abu Nuwas pleads: if my sins are great, Your pardon is greater; if only the righteous may hope in You, to whom shall the sinner flee?"
+  ],
+  [
+    "الخنساء",
+    "Al-Khansa",
+    "الرثاء",
+    "في رثاء أخيها صخر",
+    [
+      [
+        "أعيني جودا ولا تجمدا",
+        "ألا تبكيان لصخر الندى"
+      ],
+      [
+        "ألا تبكيان الجريء الجميل",
+        "ألا تبكيان الفتى السيدا"
+      ],
+      [
+        "طويل النجاد رفيع العماد",
+        "ساد عشيرته أمردا"
+      ]
+    ],
+    "تخاطب الخنساء عينيها: جودا بالدمع ولا تجمدا، ألا تبكيان صخرًا الكريم الجريء الجميل السيد، طويل حمالة السيف رفيع البيت، ساد عشيرته وهو شاب لم تنبت لحيته.",
+    "Al-Khansa bids her eyes weep for Sakhr the generous, brave and noble, who led his tribe while still a beardless youth."
+  ],
+  [
+    "مالك بن الريب",
+    "Malik ibn al-Rayb",
+    "الرثاء",
+    "في رثاء نفسه وهو يموت غريبًا",
+    [
+      [
+        "ألا ليت شعري هل أبيتن ليلة",
+        "بجنب الغضا أزجي القلاص النواجيا"
+      ],
+      [
+        "فليت الغضا لم يقطع الركب عرضه",
+        "وليت الغضا ماشى الركاب لياليا"
+      ],
+      [
+        "لقد كان في أهل الغضا لو دنا الغضا",
+        "مزار ولكن الغضا ليس دانيا"
+      ]
+    ],
+    "يتمنى مالك وهو يموت بعيدًا عن أهله أن يبيت ليلة بجنب الغضا في دياره يسوق إبله، وليت الركب لم يقطع الغضا، ففي أهله مزار لو قرب، ولكن الغضا بعيد لا يقترب.",
+    "Dying far from home, Malik wishes for one night beside the ghada trees of his land, but al-Ghada is far and does not draw near."
+  ],
+  [
+    "أبو تمام",
+    "Abu Tammam",
+    "الرثاء",
+    "في رثاء محمد بن حميد الطوسي",
+    [
+      [
+        "كذا فليجل الخطب وليفدح الأمر",
+        "فليس لعين لم يفض ماؤها عذر"
+      ],
+      [
+        "توفيت الآمال بعد محمد",
+        "وأصبح في شغل عن السفر السفر"
+      ],
+      [
+        "وما كان إلا مال من قل ماله",
+        "وذخرًا لمن أمسى وليس له ذخر"
+      ]
+    ],
+    "يقول أبو تمام في رثاء القائد محمد بن حميد: هكذا فليعظم المصاب، فلا عذر لعين لم يفض دمعها، ماتت الآمال بعده، وكان مال من قل ماله وذخر من لا ذخر له.",
+    "Abu Tammam elegises Muhammad ibn Humayd: let calamity be grave, no eye is excused from tears; hopes died with him, wealth of the poor and store of the storeless."
+  ],
+  [
+    "حسان بن ثابت",
+    "Hassan ibn Thabit",
+    "الهجاء",
+    "في الرد على هجاء النبي ﷺ",
+    [
+      [
+        "هجوت محمدًا فأجبت عنه",
+        "وعند الله في ذاك الجزاء"
+      ],
+      [
+        "أتهجوه ولست له بكفء",
+        "فشركما لخيركما الفداء"
+      ],
+      [
+        "هجوت مباركًا برًا حنيفًا",
+        "أمين الله شيمته الوفاء"
+      ],
+      [
+        "فمن يهجو رسول الله منكم",
+        "ويمدحه وينصره سواء"
+      ]
+    ],
+    "يرد حسان على من هجا النبي ﷺ: هجوته فأجبت عنه وجزائي عند الله، أتهجوه ولست كفؤًا له؟ هجوت مباركًا بارًا أمين الله شيمته الوفاء، فمن يهجوه ومن يمدحه وينصره ليسا سواء.",
+    "Hassan answers whoever satirised the Prophet ﷺ: you are no match for him, the blessed, righteous, faithful one; his satirist and his defender are not equal."
+  ],
+  [
+    "الحطيئة",
+    "Al-Hutay'a",
+    "الهجاء",
+    "في هجاء الزبرقان بن بدر",
+    [
+      [
+        "دع المكارم لا ترحل لبغيتها",
+        "واقعد فإنك أنت الطاعم الكاسي"
+      ],
+      [
+        "من يفعل الخير لا يعدم جوازيه",
+        "لا يذهب العرف بين الله والناس"
+      ]
+    ],
+    "يهجو الحطيئة الزبرقان بأسلوب التهكم: دع المكارم واقعد في بيتك تأكل وتكسى، ثم يختم بحكمة خالدة: من يفعل الخير لا يعدم جزاءه، فالمعروف لا يضيع عند الله والناس.",
+    "Al-Hutay'a mocks al-Zibriqan: leave noble deeds and sit eating and clothed — then seals it with wisdom: good is never lost with Allah and people."
+  ],
+  [
+    "المتنبي",
+    "Al-Mutanabbi",
+    "الهجاء",
+    "من قصيدة العيد في هجاء كافور",
+    [
+      [
+        "عيد بأية حال عدت يا عيد",
+        "بما مضى أم لأمر فيك تجديد"
+      ],
+      [
+        "أما الأحبة فالبيداء دونهم",
+        "فليت دونك بيدًا دونها بيد"
+      ],
+      [
+        "لولا العلى لم تجب بي ما أجوب بها",
+        "وجناء حرف ولا جرداء قيدود"
+      ]
+    ],
+    "يخاطب المتنبي العيد وهو عند كافور بمصر: بأية حال عدت؟ أبما مضى أم بأمر جديد؟ الأحبة خلف الصحراء، فليت بيني وبينك صحراء دونها صحراء، ولولا طلب العلا ما قطعت هذه الفيافي.",
+    "Al-Mutanabbi greets Eid at Kafur's court: in what state have you returned? Loved ones lie beyond the desert — would that deserts lay between me and you."
+  ],
+  [
+    "امرؤ القيس",
+    "Imru al-Qays",
+    "الوصف",
+    "من المعلقة في وصف الأطلال",
+    [
+      [
+        "قفا نبك من ذكرى حبيب ومنزل",
+        "بسقط اللوى بين الدخول فحومل"
+      ],
+      [
+        "فتوضح فالمقراة لم يعف رسمها",
+        "لما نسجتها من جنوب وشمأل"
+      ],
+      [
+        "ترى بعر الآرام في عرصاتها",
+        "وقيعانها كأنه حب فلفل"
+      ],
+      [
+        "كأني غداة البين يوم تحملوا",
+        "لدى سمرات الحي ناقف حنظل"
+      ]
+    ],
+    "يقف امرؤ القيس بصاحبيه على أطلال الحبيبة بين الدخول وحومل وتوضح والمقراة، لم تمحُ الرياح رسمها، وبعر الظباء في ساحاتها كحب الفلفل، وهو يوم الفراق كمن ينقف الحنظل المر تدمع عيناه.",
+    "Imru al-Qays halts at the beloved's ruins between al-Dukhul and Hawmal, gazelle dung like peppercorns in its courts, himself like one cracking bitter colocynth."
+  ],
+  [
+    "البحتري",
+    "Al-Buhturi",
+    "الوصف",
+    "من سينية إيوان كسرى",
+    [
+      [
+        "صنت نفسي عما يدنس نفسي",
+        "وترفعت عن جدا كل جبس"
+      ],
+      [
+        "وتماسكت حين زعزعني الدهر",
+        "التماسًا منه لتعسي ونكسي"
+      ],
+      [
+        "بلغ من صبابة العيش عندي",
+        "طففتها الأيام تطفيف بخس"
+      ]
+    ],
+    "يقول البحتري وهو يصف إيوان كسرى: صنت نفسي عما يدنسها وترفعت عن عطاء كل لئيم، وتماسكت حين هزني الدهر طالبًا تعاستي، وقد نقصت الأيام بقية عيشي نقصان البخس.",
+    "Al-Buhturi at the Arch of Ctesiphon: I kept my soul from what soils it, rose above base men's gifts, and held firm when fate shook me."
+  ],
+  [
+    "المتنبي",
+    "Al-Mutanabbi",
+    "الوصف",
+    "في وصف الحمى",
+    [
+      [
+        "وزائرتي كأن بها حياء",
+        "فليس تزور إلا في الظلام"
+      ],
+      [
+        "بذلت لها المطارف والحشايا",
+        "فعافتها وباتت في عظامي"
+      ],
+      [
+        "يضيق الجلد عن نفسي وعنها",
+        "فتوسعه بأنواع السقام"
+      ]
+    ],
+    "يصف المتنبي الحمى بزائرة حيية لا تزور إلا ليلًا، بذل لها الفرش والحشايا فعافتها وباتت في عظامه، يضيق جلده عنه وعنها فتوسعه بأنواع الأوجاع.",
+    "Al-Mutanabbi's fever is a shy visitor who comes only at night, refusing his bedding to lodge in his bones, stretching his skin with pains."
+  ],
+  [
+    "عنترة بن شداد",
+    "Antara ibn Shaddad",
+    "الوصف",
+    "من المعلقة في وصف دار عبلة",
+    [
+      [
+        "هل غادر الشعراء من متردم",
+        "أم هل عرفت الدار بعد توهم"
+      ],
+      [
+        "يا دار عبلة بالجواء تكلمي",
+        "وعمي صباحًا دار عبلة واسلمي"
+      ],
+      [
+        "فوقفت فيها ناقتي وكأنها",
+        "فدن لأقضي حاجة المتلوم"
+      ]
+    ],
+    "يسأل عنترة: هل ترك الشعراء شيئًا يصلح؟ وهل عرفت الدار بعد طول غياب؟ ثم يخاطب دار عبلة بالجواء: تكلمي، وصباحك نعيم وسلامة، ويقف ناقته كالقصر ليقضي حاجة المتلوم المتحسر.",
+    "Antara asks if poets left anything unsaid, greets Abla's abode at al-Jiwa, and halts his she-camel like a palace to fulfil the lingering one's need."
+  ],
+  [
+    "عنترة بن شداد",
+    "Antara ibn Shaddad",
+    "الشجاعة",
+    "من المعلقة في لقاء الفارس المدجج",
+    [
+      [
+        "ومدجج كره الكماة نزاله",
+        "لا ممعن هربًا ولا مستسلم"
+      ],
+      [
+        "جادت يداي له بعاجل طعنة",
+        "بمثقف صدق الكعوب مقوم"
+      ],
+      [
+        "فشككت بالرمح الأصم ثيابه",
+        "ليس الكريم على القنا بمحرم"
+      ]
+    ],
+    "يصف عنترة فارسًا مدججًا بالسلاح كره الشجعان نزاله لا يهرب ولا يستسلم، فعاجله بطعنة رمح مقوم شك بها ثيابه ودرعه، فالكريم ليس محرمًا على الرماح.",
+    "Antara faces an armoured knight heroes dreaded, neither fleeing nor yielding, and swiftly pierces his mail — the noble is not forbidden to spears."
+  ],
+  [
+    "عمرو بن معد يكرب",
+    "Amr ibn Ma'dikarib",
+    "الشجاعة",
+    "في الصبر على فقد الأخ",
+    [
+      [
+        "كم من أخ لي صالح",
+        "بوأته بيدي لحدا"
+      ],
+      [
+        "ما إن جزعت ولا هلعت",
+        "ولا يرد بكاي زندا"
+      ],
+      [
+        "ألبسته أثوابه",
+        "وخلقت يوم خلقت جلدا"
+      ]
+    ],
+    "يقول عمرو بن معد يكرب فارس العرب: كم من أخ صالح دفنته بيدي، ما جزعت ولا هلعت فالبكاء لا يرد شيئًا، ألبسته أكفانه، فقد خُلقت يوم خُلقت جلدًا صبورًا.",
+    "Amr ibn Ma'dikarib: many a righteous brother I buried with my own hands, yet I neither panicked nor wailed — I was created steadfast."
+  ],
+  [
+    "المتنبي",
+    "Al-Mutanabbi",
+    "الشجاعة",
+    "في شجاعة سيف الدولة بمعركة الحدث",
+    [
+      [
+        "وقفت وما في الموت شك لواقف",
+        "كأنك في جفن الردى وهو نائم"
+      ],
+      [
+        "تمر بك الأبطال كلمى هزيمة",
+        "ووجهك وضاح وثغرك باسم"
+      ],
+      [
+        "تجاوزت مقدار الشجاعة والنهى",
+        "إلى قول قوم أنت بالغيب عالم"
+      ]
+    ],
+    "يصف المتنبي سيف الدولة واقفًا في قلب المعركة والموت محقق كأنه في جفن الردى النائم، تمر به الأبطال جرحى مهزومين ووجهه وضاح وثغره باسم، تجاوز حد الشجاعة والعقل حتى قيل إنه يعلم الغيب.",
+    "Sayf al-Dawla stands where death is certain as if in its sleeping eyelid, heroes passing wounded while his face shines and his mouth smiles."
+  ],
+  [
+    "قطري بن الفجاءة",
+    "Qatari ibn al-Fuja'a",
+    "الشجاعة",
+    "في مخاطبة النفس يوم المعركة",
+    [
+      [
+        "أقول لها وقد طارت شعاعًا",
+        "من الأبطال ويحك لن تراعي"
+      ],
+      [
+        "فإنك لو سألت بقاء يوم",
+        "على الأجل الذي لك لن تطاعي"
+      ],
+      [
+        "فصبرًا في مجال الموت صبرًا",
+        "فما نيل الخلود بمستطاع"
+      ]
+    ],
+    "يخاطب قطري نفسه وقد تفرقت فزعًا من الأبطال: ويحك لا تخافي، فلو سألت البقاء يومًا فوق أجلك لم تُجابي، فاصبري في ميدان الموت فالخلود لا يُنال.",
+    "Qatari tells his soul, scattered in fear of heroes: do not dread; you cannot gain a day beyond your term, so be patient in death's field."
+  ],
+  [
+    "حاتم الطائي",
+    "Hatim al-Ta'i",
+    "الكرم",
+    "في أن المال يذهب ويبقى الذكر",
+    [
+      [
+        "أماوي إن المال غاد ورائح",
+        "ويبقى من المال الأحاديث والذكر"
+      ],
+      [
+        "أماوي إني لا أقول لسائل",
+        "إذا جاء يومًا حل في مالنا نذر"
+      ],
+      [
+        "أماوي إما مانع فمبين",
+        "وإما عطاء لا ينهنهه الزجر"
+      ]
+    ],
+    "يخاطب حاتم زوجته ماوية: المال يروح ويجيء ويبقى منه الأحاديث والذكر الحسن، وأنا لا أقول لسائل جاءني إن في مالي نذرًا أعتذر به، فإما منع بيّن وإما عطاء لا يمنعه زجر.",
+    "Hatim tells Mawiya wealth comes and goes, leaving only talk and good repute; he never pleads a vow to a beggar — either clear refusal or unstoppable giving."
+  ],
+  [
+    "عروة بن الورد",
+    "Urwa ibn al-Ward",
+    "الكرم",
+    "في إيثار الضيف والفقراء",
+    [
+      [
+        "إني امرؤ عافي إنائي شركة",
+        "وأنت امرؤ عافي إنائك واحد"
+      ],
+      [
+        "أتهزأ مني أن سمنت وأن ترى",
+        "بوجهي شحوب الحق والحق جاهد"
+      ],
+      [
+        "أقسم جسمي في جسوم كثيرة",
+        "وأحسو قراح الماء والماء بارد"
+      ]
+    ],
+    "يقول عروة بن الورد: إنائي مشترك بيني وبين من يطلب الطعام، وأنت إناؤك لك وحدك، أتسخر من نحولي وشحوب وجهي من أجل الحق؟ أنا أقسم طعامي على أجساد كثيرة وأكتفي بشرب الماء البارد.",
+    "Urwa's bowl is shared with every seeker while yours is yours alone; he divides his food among many bodies and sips plain cold water."
+  ],
+  [
+    "زهير بن أبي سلمى",
+    "Zuhayr ibn Abi Sulma",
+    "الكرم",
+    "في مدح هرم بن سنان بالكرم",
+    [
+      [
+        "هو الجواد الذي يعطيك نائله",
+        "عفوًا ويظلم أحيانًا فيظلم"
+      ],
+      [
+        "وإن أتاه خليل يوم مسألة",
+        "يقول لا غائب مالي ولا حرم"
+      ]
+    ],
+    "يمدح زهير هرم بن سنان: هو الجواد الذي يعطيك عطاءه سهلًا بلا من، ويُظلم أحيانًا فيحتمل الظلم، وإن أتاه فقير محتاج يومًا قال: مالي حاضر ليس غائبًا ولا محرمًا عليك.",
+    "Zuhayr praises Harim ibn Sinan: he gives freely, bears wrong patiently, and tells the needy his wealth is present, neither absent nor forbidden."
+  ],
+  [
+    "الشافعي",
+    "Al-Shafi'i",
+    "الصبر",
+    "دع الأيام تفعل ما تشاء",
+    [
+      [
+        "دع الأيام تفعل ما تشاء",
+        "وطب نفسًا إذا حكم القضاء"
+      ],
+      [
+        "ولا تجزع لحادثة الليالي",
+        "فما لحوادث الدنيا بقاء"
+      ],
+      [
+        "وكن رجلًا على الأهوال جلدًا",
+        "وشيمتك السماحة والوفاء"
+      ]
+    ],
+    "يقول الشافعي: دع الأيام تفعل ما تشاء وارضَ إذا حكم القضاء، ولا تجزع لمصائب الليالي فحوادث الدنيا لا تبقى، وكن رجلًا صبورًا على الأهوال شيمتك السماحة والوفاء.",
+    "Al-Shafi'i: let days do as they will and be content with decree; do not panic at calamities, for they do not last; be steadfast, generous and loyal."
+  ],
+  [
+    "أبو ذؤيب الهذلي",
+    "Abu Dhu'ayb al-Hudhali",
+    "الصبر",
+    "في التجلد بعد فقد أبنائه",
+    [
+      [
+        "وتجلدي للشامتين أريهم",
+        "أني لريب الدهر لا أتضعضع"
+      ],
+      [
+        "حتى كأني للحوادث مروة",
+        "بصفا المشرق كل يوم تقرع"
+      ],
+      [
+        "والنفس راغبة إذا رغبتها",
+        "وإذا ترد إلى قليل تقنع"
+      ]
+    ],
+    "يقول أبو ذؤيب بعد موت أبنائه: أتجلد أمام الشامتين لأريهم أني لا أضعف لمصائب الدهر، كأني صخرة صلبة تُقرع كل يوم، والنفس تطمع إذا أطمعتها وتقنع بالقليل إذا رددتها إليه.",
+    "After losing his sons, Abu Dhu'ayb shows the gloating that he does not crumble, like a hard rock struck daily; the soul covets or contents itself with little."
+  ],
+  [
+    "أبو فراس الحمداني",
+    "Abu Firas al-Hamdani",
+    "الصبر",
+    "من قصيدة «أراك عصي الدمع»",
+    [
+      [
+        "أراك عصي الدمع شيمتك الصبر",
+        "أما للهوى نهي عليك ولا أمر"
+      ],
+      [
+        "بلى أنا مشتاق وعندي لوعة",
+        "ولكن مثلي لا يذاع له سر"
+      ],
+      [
+        "إذا الليل أضواني بسطت يد الهوى",
+        "وأذللت دمعًا من خلائقه الكبر"
+      ]
+    ],
+    "يخاطب أبو فراس نفسه أو محبوبته: أراك ممتنع الدمع شيمتك الصبر، أما للحب نهي عليك ولا أمر؟ بلى أنا مشتاق وعندي حرقة، لكن مثلي لا يذيع سره، فإذا آواني الليل بسطت يد الهوى وأذللت دمعًا خلقه الكبرياء.",
+    "Abu Firas: your tears refuse, patience is your trait — yet I am longing with burning, though one like me does not broadcast his secret."
+  ],
+  [
+    "حافظ إبراهيم",
+    "Hafiz Ibrahim",
+    "الأم والوالدين",
+    "الأم مدرسة",
+    [
+      [
+        "من لي بتربية النساء فإنها",
+        "في الشرق علة ذلك الإخفاق"
+      ],
+      [
+        "الأم مدرسة إذا أعددتها",
+        "أعدت شعبًا طيب الأعراق"
+      ],
+      [
+        "الأم روض إن تعهده الحيا",
+        "بالري أورق أيما إيراق"
+      ],
+      [
+        "الأم أستاذ الأساتذة الألى",
+        "شغلت مآثرهم مدى الآفاق"
+      ]
+    ],
+    "يقول حافظ إبراهيم: من يكفل لي تربية النساء فهي في الشرق سبب الإخفاق، فالأم مدرسة إذا أعددتها أعددت شعبًا طيب الأصول، وهي روض إذا تعهده المطر أورق، وأستاذ الأساتذة الذين ملأت مآثرهم الآفاق.",
+    "Hafiz Ibrahim: the mother is a school; prepare her and you prepare a people of noble roots — a garden watered into leaf, teacher of teachers.",
+    1
+  ],
+  [
+    "أبو العلاء المعري",
+    "Abu al-Ala al-Ma'arri",
+    "الأم والوالدين",
+    "في إكرام الوالدين والأم أولى",
+    [
+      [
+        "العيش ماض فأكرم والديك به",
+        "والأم أولى بإكرام وإحسان"
+      ],
+      [
+        "وحسبها الحمل والإرضاع تدمنه",
+        "أمران بالفضل نالا كل إنسان"
+      ]
+    ],
+    "يقول أبو العلاء: الحياة ماضية فاغتنمها في إكرام والديك، والأم أولى بالإكرام والإحسان، يكفيها الحمل والإرضاع تداوم عليهما، وهما فضلان نالا كل إنسان.",
+    "Abu al-Ala: life passes, so honour your parents in it, the mother first — her pregnancy and nursing alone suffice, favours reaching every human."
+  ]
+];
+  var SEL_STATE={classics:{f:"الكل",q:""},best:{f:"الكل",q:""}};
+  function selPool(kind){
+    return SELECTIONS.map(function(x,i){x._i=i;return x;}).filter(function(x){
+      return kind==="best"||!x[7];
+    });
+  }
+  function selFiltered(kind){
+    var st=SEL_STATE[kind],q=st.q.trim();
+    return selPool(kind).filter(function(x){
+      if(st.f!=="الكل"){
+        if(kind==="best"&&x[2]!==st.f)return false;
+        if(kind==="classics"&&x[0]!==st.f)return false;
+      }
+      if(q){
+        var hay=x[0]+" "+x[2]+" "+x[3]+" "+x[4].map(function(v){return v[0]+" "+v[1];}).join(" ");
+        if(hay.indexOf(q)===-1)return false;
+      }
+      return true;
+    });
+  }
+  function selCardHTML(x){
+    var verses=x[4].map(function(v){
+      return '<span class="bc-bayt"><span>'+esc(v[0])+"</span><span>"+esc(v[1])+"</span></span>";
+    }).join("");
+    return '<article class="bc-classic"><h4>'+esc(t(x[0],x[1]))+"</h4>"+
+      '<p class="bc-topic">'+esc(t(x[2]+" · "+x[3],x[2]))+"</p>"+
+      '<blockquote dir="rtl" lang="ar">'+verses+"</blockquote>"+
+      '<p class="bc-meaning"><small>'+t("المعنى: ","Meaning: ")+"</small>"+
+      esc(t(x[5],x[6]))+"</p>"+
+      '<button type="button" class="bc-share" data-bc-share="'+x._i+'" aria-label="'+
+      esc(t("مشاركة مختارة "+x[0],"Share selection by "+x[1]))+'">📤 '+
+      t("شارك المختارة","Share")+"</button>"+
+      '<p class="bc-share-toast" data-bc-toast="'+x._i+'" role="status"></p></article>';
+  }
+  function selListHTML(kind){
+    var list=selFiltered(kind);
+    if(!list.length)return '<p class="bc-sel-empty">'+
+      t("لا مختارات تطابق بحثك، جرّب كلمة أخرى أو غرضًا آخر.",
+        "No selections match your search; try another word or theme.")+"</p>";
+    return list.map(selCardHTML).join("");
+  }
+  function selChipsHTML(kind){
+    var st=SEL_STATE[kind],vals=["الكل"];
+    if(kind==="best")vals=vals.concat(SEL_TOPICS);
+    else selPool(kind).forEach(function(x){if(vals.indexOf(x[0])===-1)vals.push(x[0]);});
+    return vals.map(function(v){
+      return '<button type="button" class="bc-chip'+(st.f===v?" on":"")+
+        '" data-bc-chip="'+kind+":"+esc(v)+'" aria-pressed="'+(st.f===v)+'">'+
+        esc(v==="الكل"?t("الكل","All"):v)+"</button>";
+    }).join("");
+  }
+  function selToolsHTML(kind){
+    var st=SEL_STATE[kind];
+    return '<div class="bc-sel-tools">'+
+      '<input type="search" class="bc-search" data-bc-search="'+kind+'" value="'+esc(st.q)+'" '+
+      'placeholder="'+esc(kind==="best"
+        ?t("ابحث بشاعر أو كلمة من الأبيات…","Search by poet or a word from the verses…")
+        :t("ابحث بشاعر أو كلمة من الأبيات…","Search by poet or a word from the verses…"))+'" '+
+      'aria-label="'+esc(t("بحث في المختارات","Search selections"))+'">'+
+      '<div class="bc-chips" data-bc-chips="'+kind+'" role="group" aria-label="'+
+      esc(kind==="best"?t("تصفية بالغرض","Filter by theme"):t("تصفية بالشاعر","Filter by poet"))+'">'+
+      selChipsHTML(kind)+"</div></div>"+
+      '<div data-bc-sel-list="'+kind+'">'+selListHTML(kind)+"</div>";
+  }
+  function refreshSel(kind){
+    var list=document.querySelector('[data-bc-sel-list="'+kind+'"]');
+    if(list)list.innerHTML=selListHTML(kind);
+    var chips=document.querySelector('[data-bc-chips="'+kind+'"]');
+    if(chips)chips.innerHTML=selChipsHTML(kind);
+  }
+  function shareSelection(idx,btn){
+    var x=SELECTIONS[idx];if(!x)return;
+    var text="من تطبيق بدر حنين 🌙\n📜 أفضل ما قيل في "+x[2]+" — "+x[0]+"\n"+
+      x[4].map(function(v){return v[0]+" ۞ "+v[1];}).join("\n")+
+      "\nالمعنى: "+x[5]+"\nمن «منوعات» في وناسة: https://badrhunayn.github.io/badr-hunayn/";
+    function toast(msg){
+      var card=btn&&btn.closest?btn.closest(".bc-classic"):null;
+      var el=card?card.querySelector("[data-bc-toast]"):null;
+      if(el)el.textContent=msg;
+    }
+    if(navigator.share){navigator.share({text:text}).catch(function(){});}
+    else if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){toast("نُسخت المختارة، الصقها أين تحب 📋");},
+        function(){toast(text);});
+    }else toast(text);
+  }
 
   /* ===== العادات =====
      وصف عام لما يغلب عند أهل بدر والحجاز، دون ادعاءات خاصة غير موثقة. */
@@ -15137,9 +16336,9 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
     {view:"poetry",icon:"🎤",name:["أشعار وكسرات أهل بدر","Poetry & kasrat of Badr"],
      desc:["صفحة أهل بدر فقط: كسرات لشعراء بدر بأسمائهم.",
            "Badr's page only: kasrat by Badr poets, with their names."]},
-    {view:"kingdom",icon:"🇸🇦",name:["أشعار جميلة من المملكة","Beautiful poetry from the Kingdom"],
-     desc:["قسم مستقل لغير أهل بدر: خالد الفيصل، وبدر بن عبدالمحسن، وعبدالله الفيصل، وغيرهم، مصنفة بأغراضها.",
-           "A separate section for poets beyond Badr: Khalid Al-Faisal, Badr bin Abdul Mohsen, Abdullah Al-Faisal and others, classified by theme."]},
+    {view:"kingdom",icon:"📜",name:["منوعات","Variety"],
+     desc:["الشعراء الأولون بمختارات متصلة الأبيات، وأشعار المملكة لخالد الفيصل وبدر بن عبدالمحسن وغيرهما، مصنفة بأغراضها.",
+           "The early poets in connected selections, and Kingdom poetry by Khalid Al-Faisal, Badr bin Abdul Mohsen and others, classified by theme."]},
     {view:"customs",icon:"🤝",name:["العادات","Customs"],
      desc:["الضيافة والقهوة، والزواج، والعزاء والمواساة، ورمضان والعيد، والفزعة والوسم.",
            "Hospitality and coffee, weddings, condolences, Ramadan and Eid, faz'a and wasm."]},
@@ -15178,6 +16377,8 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
     praise:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5S4 15.5 4 9.8A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/></svg>',
     desert:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/><path d="M17.5 3.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/></svg>',
     love:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-6 0-12 6-13 13l-2 3 3-2C15 17 20 11 20 4z"/><path d="M7 17 16 8"/></svg>',
+    best:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+    classics:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-3-2.2L13 21l-3-2.2L7 21l-3-2.2V4a1 1 0 0 1 2-1z" transform="translate(1 0)"/><path d="M9 8h6M9 12h6"/></svg>',
     kwisdom:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a1 1 0 0 0-1-1H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
     kpraise:BC_ICONS.kingdom,
     kdesert:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 20h18z"/><path d="M12 12l-3.5 8h7z"/></svg>',
@@ -15244,27 +16445,27 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
       '<p class="bc-def">'+t("كسرات وأشعار لشعراء بدر بأسمائهم، منقولة كما في مصادرها.","Kasrat and poems by Badr poets, with their names, quoted as in their sources.")+"</p>"+grid+kasratSourceHTML()+poetsEntryHTML()+
       backHTML("close-overlay",t("رجوع إلى وناسة","Back to Wanasa"));
   }
-  /* ===== قسم مستقل: أشعار جميلة من المملكة ===== */
+  /* ===== قسم مستقل: منوعات (أشعار المملكة والشعراء الأولون) ===== */
   function kingdomHTML(){
     var crumbs=crumbsHTML([
       {label:t("وناسة 🎲","Wanasa 🎲"),act:"close-overlay"},
-      {label:t("أشعار جميلة من المملكة","Beautiful poetry from the Kingdom")}]);
+      {label:t("منوعات","Variety")}]);
     var grid='<div class="bc-grid">'+KINGDOM_CATS.map(function(c){
       return entryHTML("kingdomCat:"+c.key,c.icon,pick(c.name),
         pick(c.desc));
     }).join("")+"</div>";
-    return crumbs+'<h3 class="bc-page-title">'+t("أشعار جميلة من المملكة","Beautiful poetry from the Kingdom")+"</h3>"+
-      '<p class="bc-def">'+t("أبيات مشهورة لشعراء المملكة، في قسم مستقل عن أشعار أهل بدر.","Famous verses by Kingdom poets, in a section apart from Badr poetry.")+"</p>"+grid+backHTML("close-overlay",t("رجوع إلى وناسة","Back to Wanasa"));
+    return crumbs+'<h3 class="bc-page-title">'+t("منوعات","Variety")+"</h3>"+
+      '<p class="bc-def">'+t("منوعات الشعر في قسم مستقل عن أشعار أهل بدر: الشعراء الأولون بمختارات متصلة الأبيات تكتمل بها المعاني، وأشعار المملكة مصنفة بأغراضها.","Poetry variety in a section apart from Badr poetry: the early poets in connected selections where the meaning completes, and Kingdom poetry classified by theme.")+"</p>"+grid+backHTML("close-overlay",t("رجوع إلى وناسة","Back to Wanasa"));
   }
   function poetryCatHTML(c){
     var kingdom=c.scope==="kingdom";
     var crumbs=crumbsHTML([
       {label:t("وناسة 🎲","Wanasa 🎲"),act:"close-overlay"},
-      {label:kingdom?t("أشعار جميلة من المملكة","Beautiful poetry from the Kingdom")
+      {label:kingdom?t("منوعات","Variety")
                     :t("أشعار وكسرات أهل بدر","Poetry & kasrat of Badr"),
        act:kingdom?"view:kingdom":"view:poetry"},
       {label:pick(c.name)}]);
-    var verses=c.verses.map(function(v){
+    var verses=(c.key==="classics"||c.key==="best")?selToolsHTML(c.key):c.verses.map(function(v){
       return '<div class="bc-verse"><blockquote dir="rtl" lang="ar"><span>'+esc(v[0])+"</span><span>"+esc(v[1])+"</span></blockquote>"+
         '<p class="bc-poet">'+esc(t("— "+v[2],"— "+v[3]))+"</p>"+
         (isEn()&&v[4]?'<p class="bc-gloss">'+esc(v[4])+"</p>":"")+"</div>";
@@ -15272,7 +16473,7 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
     return crumbs+'<h3 class="bc-page-title">'+esc(pick(c.name))+"</h3>"+
       '<p class="bc-def">'+esc(pick(c.desc))+"</p>"+verses+(kingdom?"":kasratSourceHTML())+
       backHTML(kingdom?"view:kingdom":"view:poetry",
-        kingdom?t("رجوع إلى أشعار جميلة من المملكة","Back to Beautiful poetry from the Kingdom")
+        kingdom?t("رجوع إلى منوعات","Back to Variety")
                :t("رجوع إلى أشعار وكسرات أهل بدر","Back to Poetry & kasrat of Badr"));
   }
 
@@ -15439,12 +16640,12 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
     card.className="wn-card poetry";
     card.innerHTML='<div class="wn-art" aria-hidden="true">'+poetryArt()+'</div>'+
       "<h3>"+t("أشعار وكسرات","Poetry & Kasrat")+"</h3>"+
-      "<p>"+t("كسرات أهل بدر وأشعار المملكة بأسماء شعرائها.",
-              "Badr kasrat and Kingdom poetry, with poets' names.")+"</p>"+
+      "<p>"+t("كسرات أهل بدر، ومنوعات فيها الشعراء الأولون وأشعار المملكة.",
+              "Badr kasrat, and a variety section with the early poets and Kingdom poetry.")+"</p>"+
       '<div class="wn-duo"><button type="button" class="wn-play" data-bc-poetry="poetry">'+
       t("أشعار أهل بدر","Badr poetry")+"</button>"+
       '<button type="button" class="wn-play alt" data-bc-poetry="kingdom">'+
-      t("أشعار المملكة","Kingdom poetry")+"</button></div>";
+      t("منوعات","Variety")+"</button></div>";
     var after=grid.querySelector(".wn-card.riddles")||grid.querySelector(".wn-card.letters");
     if(after)grid.insertBefore(card,after);
     else grid.appendChild(card);
@@ -15455,6 +16656,15 @@ var TOPICS=[["مستقبل السياحة في السعودية","كيف ترو�
     });
   }
   function onClick(e){
+    var shareBtn=e.target.closest?e.target.closest("[data-bc-share]"):null;
+    if(shareBtn){shareSelection(Number(shareBtn.getAttribute("data-bc-share")),shareBtn);return;}
+    var chip=e.target.closest?e.target.closest("[data-bc-chip]"):null;
+    if(chip){
+      var parts=chip.getAttribute("data-bc-chip").split(":");
+      SEL_STATE[parts[0]].f=parts.slice(1).join(":");
+      refreshSel(parts[0]);
+      return;
+    }
     var btn=e.target.closest?e.target.closest("[data-bc-act]"):null;
     if(!btn)return;
     var act=btn.getAttribute("data-bc-act");
