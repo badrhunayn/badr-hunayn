@@ -440,7 +440,10 @@ html.bh-ios-frame{--bh-browser-bar:54px}
 .bt-f select:focus{outline:2.5px solid var(--gold);outline-offset:1px;border-color:transparent}
 </style>
 <meta name="google-site-verification" content="sMyCeFttLrjRDeVy5GQ37eA85T1iAnIybMrv4-BW-1M" />
+<meta name="google-site-verification" content="sMyCeFttLrjRDeVy5GQ37eA85T1iAnIybMrv4-BW-1M" />
 <meta name="description" content="بدر حنين — دليل محافظة بدر: مواقيت الصلاة، فعاليات ومناسبات بدر، مطاعم ومحلات بدر، الكشتات والبرية، وظائف وفرص الشباب، بطاقات التهنئة وإعلانات أهل بدر." />
+<meta name="description" content="بدر حنين — دليل محافظة بدر: مواقيت الصلاة، فعاليات ومناسبات بدر، مطاعم ومحلات بدر، الكشتات والبرية، وظائف وفرص الشباب، بطاقات التهنئة وإعلانات أهل بدر." />
+<link rel="canonical" href="https://badrhunayn.github.io/badr-hunayn/" />
 <link rel="canonical" href="https://badrhunayn.github.io/badr-hunayn/" />
 <meta property="og:site_name" content="بدر حنين" />
 <meta property="og:title" content="بدر حنين | دليل بدر: مناسبات ومطاعم ومحلات وخدمات" />
@@ -451,8 +454,19 @@ html.bh-ios-frame{--bh-browser-bar:54px}
 <meta property="og:image" content="https://badrhunayn.github.io/badr-hunayn/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:site_name" content="بدر حنين" />
+<meta property="og:title" content="بدر حنين | دليل بدر: مناسبات ومطاعم ومحلات وخدمات" />
+<meta property="og:description" content="كل بدر في جوالك: مواقيت الصلاة، مناسبات وفعاليات بدر، مطاعم ومحلات وخدمات محافظة بدر، الكشتات والبرية، وظائف الشباب وبطاقات التهنئة." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ar_SA" />
+<meta property="og:url" content="https://badrhunayn.github.io/badr-hunayn/" />
+<meta property="og:image" content="https://badrhunayn.github.io/badr-hunayn/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"بدر حنين","alternateName":"Badr Hunayn","url":"https://badrhunayn.github.io/badr-hunayn/","inLanguage":["ar","en"],"description":"دليل مدينة بدر: المطاعم والمناسبات والخدمات والكشتات وبطاقات التهنئة وإعلانات أهل بدر ووظائفها","about":{"@type":"City","name":"بدر","address":{"@type":"PostalAddress","addressLocality":"بدر","addressRegion":"منطقة المدينة المنورة","addressCountry":"SA"}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"بدر حنين","alternateName":"Badr Hunayn","url":"https://badrhunayn.github.io/badr-hunayn/","inLanguage":["ar","en"],"description":"دليل مدينة بدر: المطاعم والمناسبات والخدمات والكشتات وبطاقات التهنئة وإعلانات أهل بدر ووظائفها","about":{"@type":"City","name":"بدر","address":{"@type":"PostalAddress","addressLocality":"بدر","addressRegion":"منطقة المدينة المنورة","addressCountry":"SA"}}}</script>
 </head>
   <body>
@@ -483,7 +497,11 @@ html.bh-ios-frame{--bh-browser-bar:54px}
        بهدوء ويبقى التطبيق كما كان، دون أي كسر. */
     (function () {
       "use strict";
-      var layers = [], redoStack = [], lastDepth = 0, suppress = 0;
+      var layers = [], redoStack = [], lastDepth = 0;
+      /* أعماق متوقعة لخطوات نستهلكها بأنفسنا (إغلاق من الواجهة):
+         popstate المطابق لها يُبتلع، وأي popstate آخر ضغطة مستخدم
+         حقيقية تُعالج ولا تُبتلع أبدًا. */
+      var suppressQueue = [];
       var enabled = false, flushQueued = false;
       try {
         history.replaceState({ bh: 0 }, "");
@@ -555,8 +573,9 @@ html.bh-ios-frame{--bh-browser-bar:54px}
             layers.pop(); n++;
           }
           if (n > 0) {
-            suppress++;
-            try { history.go(-n); } catch (e) { suppress--; }
+            suppressQueue.push(layers.length);
+            try { history.go(-n); }
+            catch (e) { suppressQueue.pop(); }
           }
         };
         if (window.queueMicrotask) queueMicrotask(flush);
@@ -566,7 +585,14 @@ html.bh-ios-frame{--bh-browser-bar:54px}
       if (enabled) {
         window.addEventListener("popstate", function (e) {
           var nd = depthOf(e.state);
-          if (suppress > 0) { suppress--; lastDepth = nd; return; }
+          if (suppressQueue.length) {
+            if (nd === suppressQueue[0]) {
+              suppressQueue.shift(); lastDepth = nd; return;
+            }
+            /* لم تصل خطوتنا كما توقعنا: هذه ضغطة المستخدم، عالِجها
+               ولا تبتلعها حتى لا تضيع ضغطة دون تغيير الصفحة. */
+            suppressQueue.length = 0;
+          }
           if (nd < lastDepth) {
             var closedLive = false;
             while (layers.length > nd) {
@@ -619,8 +645,12 @@ html.bh-ios-frame{--bh-browser-bar:54px}
          لشاشة داخلية فيها (مثل الكلمات المتقاطعة: لغز ← قائمة)،
          فنعيد تسجيلها خطوة جديدة ليكمل السهم خطوة خطوة. وإن لم يكن
          فيها زر رجوع ظاهر (أثناء جولة لعب) امتص السهم الضغطة وبقي
-         اللاعب مكانه بدل أن يخرج بالغلط. */
-      var OVERLAY_SEL = '[role="dialog"],.wn-overlay,.sh-overlay,' +
+         اللاعب مكانه بدل أن يخرج بالغلط.
+         الحوارات المشروطة فقط (aria-modal) تُسجَّل: شريط دعوة التثبيت
+         أسفل الشاشة role="dialog" بلا aria-modal، وهو تنبيه عابر لا
+         صفحة، فلا يجوز أن يستهلك ضغطة رجوع ويبقي المستخدم مكانه. */
+      var OVERLAY_SEL = '[role="dialog"][aria-modal="true"],' +
+        '.wn-overlay,.sh-overlay,' +
         '.cv-overlay,.lt-overlay,.ml-overlay,.bc-overlay,.rd-overlay,' +
         '.bs-overlay,.vid-overlay,.kh-overlay,.cw-overlay,' +
         '.bh-opp-overlay,.bh-install-overlay,.kg-lb,.bh-pub-zoom,' +
@@ -718,6 +748,18 @@ html.bh-ios-frame{--bh-browser-bar:54px}
         for (var i = 0; i < tracked.length; i++) {
           if (tracked[i].el === el) { checkEntry(tracked[i]); return; }
         }
+        /* طبقة داخل طبقة (ورقة التثبيت: غطاء خارجي وحوار داخلي)
+           خطوة واحدة لا خطوتين، وإلا حُبس الرجوع يعيد تسجيلها.
+           نسجّل الخارجية فقط ونتجاهل الداخلية. */
+        var anc = el.parentElement;
+        if (anc && anc.closest && anc.closest(OVERLAY_SEL)) return;
+        tracked.slice().forEach(function (entry) {
+          if (entry.el !== el && el.contains(entry.el)) {
+            if (entry.layer) layerGone(entry.layer);
+            entry.layer = null; entry.visible = false;
+            dropEntry(entry);
+          }
+        });
         var entry = { el: el, layer: null, visible: false,
                       closingViaBack: false, attrObs: null };
         tracked.push(entry);
